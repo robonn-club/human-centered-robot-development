@@ -1,0 +1,143 @@
+/* Colours carried over from the first field guide. */
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #192917;
+  --md-primary-fg-color--light: #486628;
+  --md-primary-fg-color--dark: #101c0f;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
+[data-md-color-scheme="default"] {
+  --md-accent-fg-color: #486628;
+  --md-typeset-a-color: #35521f;
+  /* Secondary text: about 9:1 on white, where Material's 54 % black gives 4.6:1. */
+  --robonn-muted: #474c44;
+}
+/* Dark mode: Material's greys were hard to read, so every text colour here
+   keeps at least 7:1 against its background. */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #121410;
+  --md-default-fg-color: #eef1ea;
+  --md-default-fg-color--light: #d2d8cc;
+  --robonn-muted: #d2d8cc;
+  --md-default-fg-color--lighter: #969f8e;
+  --md-default-fg-color--lightest: #4b5345;
+  --md-typeset-color: #eef1ea;
+  --md-accent-fg-color: #c6e59c;
+  --md-typeset-a-color: #c6e59c;
+  --md-code-bg-color: #1d211a;
+  --md-code-fg-color: #f4f6f0;
+  --md-code-hl-number-color: #ffab9e;
+  --md-code-hl-keyword-color: #c4b8ff;
+  --md-code-hl-constant-color: #c4b8ff;
+  --md-code-hl-function-color: #ffadd0;
+  --md-code-hl-special-color: #ffadd0;
+  --md-code-hl-string-color: #a9e3a4;
+  --md-code-hl-name-color: #f4f6f0;
+  --md-code-hl-variable-color: #f4f6f0;
+  --md-code-hl-operator-color: #d2d8cc;
+  --md-code-hl-punctuation-color: #d2d8cc;
+  --md-code-hl-comment-color: #bcc4b4;
+  --md-code-hl-generic-color: #bcc4b4;
+  --md-footer-bg-color: #0c0e0b;
+  --md-footer-bg-color--dark: #090a08;
+}
+/* A white box is easy to find on a dark page. */
+[data-md-color-scheme="slate"] .md-typeset .task-list-item input[type="checkbox"] {
+  color-scheme: light;
+}
+[data-md-color-scheme="slate"] .md-code__button {
+  color: var(--md-default-fg-color--light);
+}
+
+/* Page titles use the full text colour, not Material's grey. */
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+/* Card pages: a short title, its point on the line below, and the section
+   above it. The label comes from overrides/main.html. */
+.md-typeset .subtitle {
+  margin-top: -0.8em;
+  font-size: 1.1em;
+  line-height: 1.5;
+  color: var(--robonn-muted);
+}
+.md-typeset .section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  margin: 0 0 0.4em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--robonn-muted);
+}
+.md-typeset .section-label__icon svg {
+  display: block;
+  width: 1.2em;
+  height: 1.2em;
+  fill: currentColor;
+}
+
+/* Home page: one icon per section heading, in the club green. */
+.md-typeset h2 .twemoji svg {
+  fill: var(--md-accent-fg-color);
+}
+
+/* The moment list on the home page: compact, so it fits one phone screen. */
+.md-typeset .moments ul {
+  list-style: none;
+  margin-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.5rem;
+}
+.md-typeset .moments ul li {
+  margin: 0;
+}
+.md-typeset .moments ul li a {
+  display: block;
+  height: 100%;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 0.25rem solid #6e8d5a;
+  border-radius: 0.15rem;
+  padding: 0.45rem 0.7rem;
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+.md-typeset .moments ul li a:hover,
+.md-typeset .moments ul li a:focus-visible {
+  border-color: var(--md-accent-fg-color);
+}
+.md-typeset .moments ul li a span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.7rem;
+  color: var(--robonn-muted);
+}
+
+.md-typeset .task-list-item {
+  cursor: pointer;
+}
+.md-typeset .task-list-item input[type="checkbox"] {
+  width: 1.1em;
+  height: 1.1em;
+  accent-color: #6e8d5a;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 44.9375em) {
+  /* Short titles at this size fit on one or two lines of a phone. */
+  .md-typeset h1 {
+    font-size: 1.6em;
+  }
+  .md-typeset .moments ul {
+    gap: 0.3rem;
+  }
+  .md-typeset .moments ul li a {
+    padding: 0.3rem 0.6rem;
+    line-height: 1.35;
+  }
+}

@@ -1,0 +1,119 @@
+site_name: Human-centered robot development
+site_description: >-
+  Short security, privacy and ethics checks for robot builders, grouped by the
+  moment you need them: what can happen, what to do, and how to check it worked.
+site_url: https://robonn-club.github.io/human-centered-robot-development/
+copyright: Robonn · content CC BY 4.0
+
+docs_dir: docs
+site_dir: site
+
+# Planning notes stay in the repository, not on the site.
+exclude_docs: |
+  research/
+
+# MkDocs defaults several of these to `info`, which --strict ignores.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
+# No web fonts and no repo_url, so a visit loads nothing from third parties.
+theme:
+  name: material
+  # Adds the section label above card page titles.
+  custom_dir: overrides
+  language: en
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      clickable_checkbox: true
+  # Section icons on the home page, inlined as SVG at build time.
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+
+extra_css:
+  - assets/extra.css
+extra_javascript:
+  - assets/ticks.js
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/sm8nDRntRE
+      name: Robonn on Discord
+    - icon: fontawesome/brands/github
+      link: https://github.com/robonn-club
+      name: Robonn on GitHub
+
+nav:
+  - Home: index.md
+  - Security:
+      - Setting up my laptop: security/laptop.md
+      - Flashing the robot: security/flashing.md
+      - Joining shared Wi-Fi: security/shared-wifi.md
+      - Pushing my code: security/pushing-code.md
+      - Adding packages or AI models: security/packages-and-models.md
+      - Demoing near people: security/demo.md
+      - Something is wrong: security/something-wrong.md
+  - Privacy:
+      - Planning what the robot records: privacy/planning.md
+      - Recording people: privacy/recording.md
+      - Storing and sharing data: privacy/storing-and-sharing.md
+      - Data got out: privacy/data-leak.md
+  - Ethics:
+      - Running a study with people: ethics/studies.md
+      - Who your robot affects: ethics/affected-people.md
+      - Agriculture: ethics/agriculture.md
+      - Energy: ethics/energy.md
+      - Logistics: ethics/logistics.md
+  - Robot guides:
+      - Go deeper: guides/robot-topics.md
+      - SROS 2 lab: labs/ros2-sros2-lab.md
+      - From account to robot: guides/security-from-account-to-robot.md
+      - Apps and tools: guides/secure-apps-and-tools.md
+      - Ubuntu Desktop: guides/linux-ubuntu-desktop.md
+  - More: more.md

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{#- Card pages open with a small label naming their section. The icons ship
+    with the theme and are inlined at build time, so nothing loads from outside. -#}
+{% block content %}
+  {% set icons = {
+    "security": "shield-lock-outline",
+    "privacy": "incognito",
+    "ethics": "account-group-outline"
+  } %}
+  {% set section = page.url.split("/")[0] if page and page.url else "" %}
+  {% if section in icons %}
+    <p class="section-label">
+      <span class="section-label__icon" aria-hidden="true">{% include ".icons/material/" ~ icons[section] ~ ".svg" %}</span>
+      <span>{{ section | capitalize }}</span>
+    </p>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
